@@ -1,0 +1,292 @@
+/**
+ * DataTable Component Styles
+ * 
+ * Base reusable table component with sticky headers
+ */
+
+.tableWrapper {
+  width: 100%;
+}
+
+.tableContainer {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: calc(100vh - 300px); /* Adjust based on your layout */
+  border-radius: 12px; /* Rounded container */
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate; /* Allow rounded corners */
+  border-spacing: 0;
+  table-layout: auto;
+}
+
+/* ============================================
+   TABLE HEADER (Sticky)
+   ============================================ */
+
+.headerRow {
+  background: linear-gradient(to right, rgba(var(--theme-primary-rgb, 59, 130, 246), 0.12), rgba(var(--theme-primary-rgb, 59, 130, 246), 0.08));
+  border-bottom: 2px solid rgba(var(--theme-primary-rgb, 59, 130, 246), 0.2);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(10px);
+}
+
+/* Rounded corners for first header cells */
+.headerRow th:first-child {
+  border-top-left-radius: 12px;
+}
+
+.headerRow th:last-child {
+  border-top-right-radius: 12px;
+}
+
+.headerCell {
+  padding: 1rem;
+  text-align: left;
+  width: auto;
+  white-space: nowrap;
+  background: inherit; /* Ensure background is inherited from headerRow */
+}
+
+.checkboxCell {
+  padding: 1rem;
+  text-align: left;
+  width: 3rem; /* 48px */
+  min-width: 3rem;
+  max-width: 3rem;
+  background: inherit; /* Ensure background is inherited from headerRow */
+}
+
+.serialCell {
+  padding: 1rem;
+  text-align: left;
+  width: 5rem; /* 80px */
+  min-width: 5rem;
+  max-width: 5rem;
+  background: inherit; /* Ensure background is inherited from headerRow */
+}
+
+.headerText {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem; /* 14px */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: rgba(31, 41, 55, 1); /* gray-800 - dark for visibility on light background */
+  transition: color 0.2s ease-in-out;
+}
+
+.headerIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  opacity: 0.9;
+  transition: opacity 0.2s ease-in-out, transform 0.2s ease-in-out, color 0.2s ease-in-out;
+  flex-shrink: 0;
+  color: var(--theme-primary); /* Use theme primary color for icons */
+}
+
+.headerCell:hover .headerIcon {
+  opacity: 1;
+  transform: scale(1.15);
+  color: var(--theme-dark); /* Darker shade on hover */
+}
+
+/* ============================================
+   TABLE BODY
+   ============================================ */
+
+.bodyRow {
+  border-bottom: 1px solid rgba(243, 244, 246, 0.5); /* gray-100 */
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+}
+
+.bodyRow:last-child {
+  border-bottom: none;
+}
+
+.bodyRow:last-child td:first-child {
+  border-bottom-left-radius: 12px;
+}
+
+.bodyRow:last-child td:last-child {
+  border-bottom-right-radius: 12px;
+}
+
+.bodyRow:hover {
+  background: linear-gradient(to right, 
+    rgba(var(--theme-primary-rgb, 59, 130, 246), 0.06),
+    rgba(var(--theme-primary-rgb, 59, 130, 246), 0.03)
+  );
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(var(--theme-primary-rgb, 59, 130, 246), 0.1);
+}
+
+/* Selected row state - no border to avoid layout shift */
+.bodyRow.selectedRow {
+  background: linear-gradient(to right, rgba(var(--theme-primary-rgb, 59, 130, 246), 0.25), rgba(var(--theme-primary-rgb, 59, 130, 246), 0.15));
+  box-shadow: 0 2px 8px 0 rgba(var(--theme-primary-rgb, 59, 130, 246), 0.15);
+}
+
+.bodyCell {
+  padding: 1.25rem 1rem;
+  width: auto;
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.cellText {
+  font-size: 0.9375rem; /* 15px - slightly increased from 14px */
+  color: rgba(17, 24, 39, 0.85); /* gray-900 with opacity */
+  font-weight: 600; /* increased from 500 to 600 */
+  transition: color 0.2s ease;
+}
+
+.bodyRow:hover .cellText {
+  color: rgba(17, 24, 39, 0.95);
+}
+
+.serialText {
+  font-size: 0.875rem; /* 14px */
+  font-weight: 600;
+  color: rgba(107, 114, 128, 0.8); /* gray-600 with opacity */
+  transition: color 0.2s ease;
+}
+
+.bodyRow:hover .serialText {
+  color: rgba(107, 114, 128, 1);
+}
+
+/* ============================================
+   CHECKBOX STYLING
+   ============================================ */
+
+.checkboxContainer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkbox {
+  width: 1rem; /* 16px */
+  height: 1rem; /* 16px */
+  border-radius: 0.25rem; /* 4px */
+  border: 2px solid rgba(156, 163, 175, 0.3); /* gray-400 */
+  background-color: transparent;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  accent-color: var(--theme-primary, #3b82f6);
+}
+
+.checkbox:checked {
+  background-color: var(--theme-primary, #3b82f6);
+  border-color: var(--theme-primary, #3b82f6);
+}
+
+.checkbox:hover {
+  border-color: var(--theme-primary, #3b82f6);
+}
+
+.checkbox:focus {
+  outline: 2px solid rgba(var(--theme-primary-rgb, 59, 130, 246), 0.5);
+  outline-offset: 2px;
+}
+
+/* ============================================
+   LOADING & EMPTY STATES
+   ============================================ */
+
+.emptyCell {
+  padding: 3rem 1rem;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 1rem;
+  color: rgba(156, 163, 175, 1); /* gray-400 */
+  font-size: 0.875rem; /* 14px */
+}
+
+.emptyText {
+  color: rgba(156, 163, 175, 1); /* gray-400 */
+  font-size: 0.875rem; /* 14px */
+}
+
+.skeletonCheckbox {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.25rem;
+  background-color: rgba(229, 231, 235, 1);
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.skeletonText {
+  height: 1rem;
+  background-color: rgba(229, 231, 235, 1);
+  border-radius: 0.25rem;
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+/* ============================================
+   SUMMARY
+   ============================================ */
+
+.summary {
+  padding: 1rem;
+  background-color: rgba(var(--theme-primary-rgb, 59, 130, 246), 0.05);
+  border-top: 1px solid rgba(var(--theme-primary-rgb, 59, 130, 246), 0.1);
+}
+
+.summaryText {
+  font-size: 0.875rem;
+  color: rgba(55, 65, 81, 1);
+  font-weight: 500;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+
+@media (max-width: 768px) {
+  .headerCell,
+  .bodyCell {
+    padding: 0.75rem;
+    width: auto;
+  }
+
+  .checkboxCell,
+  .serialCell {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .headerCell,
+  .bodyCell {
+    padding: 0.5rem;
+    font-size: 0.75rem; /* 12px */
+  }
+}
+

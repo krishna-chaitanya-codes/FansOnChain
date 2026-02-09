@@ -1,0 +1,2153 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Solana Wallet Adapter Styles - Override to match your theme */
+.wallet-adapter-button {
+  background: linear-gradient(to right, #D100FF, #8B5CF6) !important;
+  border: none !important;
+  border-radius: 1rem !important;
+  color: white !important;
+  font-weight: 600 !important;
+  padding: 0.75rem 1.5rem !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 8px 24px rgba(168, 85, 247, 0.4) !important;
+}
+
+.wallet-adapter-button:hover {
+  background: linear-gradient(to right, #DA00FF, #7C3AED) !important;
+  box-shadow: 0 12px 32px rgba(168, 85, 247, 0.5) !important;
+  transform: translateY(-1px);
+}
+
+.wallet-adapter-button:not([disabled]):hover {
+  background: linear-gradient(to right, #DA00FF, #7C3AED) !important;
+}
+
+.wallet-adapter-button[disabled] {
+  opacity: 0.5 !important;
+  cursor: not-allowed !important;
+}
+
+.wallet-adapter-button-trigger {
+  background: linear-gradient(to right, #D100FF, #8B5CF6) !important;
+}
+
+.wallet-adapter-modal-wrapper {
+  background: rgba(0, 0, 0, 0.6) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.wallet-adapter-modal {
+  background: rgba(255, 255, 255, 0.1) !important;
+  backdrop-filter: blur(2xl) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 1.5rem !important;
+}
+
+.wallet-adapter-modal-title {
+  color: white !important;
+  font-weight: bold !important;
+}
+
+.wallet-adapter-modal-list {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.wallet-adapter-modal-list-item {
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  border-radius: 0.75rem !important;
+  color: white !important;
+  transition: all 0.3s ease !important;
+}
+
+.wallet-adapter-modal-list-item:hover {
+  background: rgba(255, 255, 255, 0.1) !important;
+  border-color: rgba(168, 85, 247, 0.5) !important;
+}
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(0.98 0.002 89);
+  --foreground: oklch(0.15 0.01 89);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.15 0.01 89);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.01 89);
+  --primary: oklch(0.23 0.015 240);
+  --primary-foreground: oklch(0.98 0.002 89);
+  --secondary: oklch(0.92 0.008 240);
+  --secondary-foreground: oklch(0.23 0.015 240);
+  --muted: oklch(0.95 0.005 89);
+  --muted-foreground: oklch(0.55 0.008 89);
+  --accent: oklch(0.45 0.18 280);
+  --accent-foreground: oklch(0.98 0.002 89);
+  --border: oklch(0.88 0.005 89);
+  --input: oklch(0.88 0.005 89);
+  --ring: oklch(0.23 0.015 240);
+  --radius: 0.75rem;
+}
+
+.dark {
+  --background: oklch(0.12 0.01 240);
+  --foreground: oklch(0.95 0.005 89);
+  --card: oklch(0.16 0.012 240);
+  --card-foreground: oklch(0.95 0.005 89);
+  --popover: oklch(0.16 0.012 240);
+  --popover-foreground: oklch(0.95 0.005 89);
+  --primary: oklch(0.85 0.01 240);
+  --primary-foreground: oklch(0.15 0.01 240);
+  --secondary: oklch(0.25 0.015 240);
+  --secondary-foreground: oklch(0.95 0.005 89);
+  --muted: oklch(0.22 0.012 240);
+  --muted-foreground: oklch(0.6 0.008 89);
+  --accent: oklch(0.55 0.18 280);
+  --accent-foreground: oklch(0.98 0.002 89);
+  --border: oklch(0.25 0.015 240);
+  --input: oklch(0.25 0.015 240);
+  --ring: oklch(0.6 0.008 89);
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+  --font-oswald: var(--font-oswald);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* ============================================
+   SKELETON LOADER / SHIMMER EFFECT
+   ============================================
+   Minimalistic skeleton loader with shimmer effect
+   for card hover states. Customizable and reusable.
+   ============================================ */
+
+/* Shimmer animation keyframes - smooth gradient sweep */
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-100%) skewX(-15deg);
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(200%) skewX(-15deg);
+    opacity: 0;
+  }
+}
+
+/* Skeleton overlay base styles */
+.skeleton-overlay {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+/* Active skeleton overlay - visible state */
+.skeleton-overlay.active {
+  opacity: 1;
+}
+
+/* Shimmer effect element */
+.skeleton-shimmer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 45%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0.1) 55%,
+    transparent 100%
+  );
+  animation: shimmer-sweep 3s ease-in-out forwards;
+  transform-origin: center;
+}
+
+/* Background gradient for skeleton base */
+.skeleton-base {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.02) 50%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  border-radius: inherit;
+}
+
+/* Customization variables - easy to modify colors/intensity */
+.skeleton-overlay {
+  --skeleton-shimmer-color: rgba(255, 255, 255, 0.2);
+  --skeleton-base-color: rgba(255, 255, 255, 0.05);
+  --skeleton-duration: 3s;
+}
+
+/* ============================================
+   TRENDING CREATORS SCROLLABLE CONTAINER
+   ============================================
+   Modern horizontal scrollable container with
+   custom scrollbar styling for webkit browsers
+   ============================================ */
+
+.trending-creators-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.trending-creators-scroll::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 4px;
+  /* Track appears within padding area naturally */
+  margin: 0;
+}
+
+.trending-creators-scroll.scrollbar-hidden::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+.trending-creators-scroll.scrollbar-visible::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.3);
+  border-radius: 4px;
+  transition: background 0.3s ease;
+}
+
+.trending-creators-scroll.scrollbar-visible::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.5);
+}
+
+/* Firefox scrollbar styling - scrollbar appears within padding area */
+.trending-creators-scroll {
+  /* Ensure scrollbar doesn't overlap content in Firefox */
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.trending-creators-scroll.scrollbar-visible {
+  scrollbar-color: rgba(168, 85, 247, 0.3) transparent;
+}
+
+/* Ensure scrollbar doesn't clip content - scrollbar is part of padding area */
+.trending-creators-scroll {
+  /* Scroll padding ensures snap points respect padding */
+  scroll-padding-inline: 1rem;
+}
+
+/* ============================================
+   TRENDING CREATORS CAROUSEL
+   ============================================
+   Premium auto-scrolling carousel styles
+   ============================================ */
+
+/* Hide scrollbar completely for carousel */
+.trending-creators-carousel::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.trending-creators-carousel {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ============================================
+   FEED SCROLL CONTAINER - HIDDEN SCROLLBAR
+   ============================================
+   Plain scroll view with hidden scrollbar
+   ============================================ */
+
+.feed-scroll-container {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.feed-scroll-container::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+  width: 0;
+  height: 0;
+}
+
+.subscription-list-scroll {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.subscription-list-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+  width: 0;
+  height: 0;
+}
+
+.following-list-scroll {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.following-list-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+  width: 0;
+  height: 0;
+}
+
+.upcoming-renewals-scroll {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.upcoming-renewals-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+  width: 0;
+  height: 0;
+}
+
+.sidebar-independent-scroll {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.sidebar-independent-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+  width: 0;
+  height: 0;
+}
+
+/* ============================================
+   CHAT STYLE COMMENTS MODAL
+   ============================================
+   Modern chat-like comment modal styling
+   ============================================ */
+
+.chat-messages-scroll {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+.chat-messages-scroll::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+  width: 0;
+  height: 0;
+}
+
+/* Chat bubble hover effects */
+.chat-bubble-sent {
+  transition: all 0.3s ease;
+}
+
+.chat-bubble-sent:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 25px rgba(147, 51, 234, 0.3);
+}
+
+.chat-bubble-received {
+  transition: all 0.3s ease;
+}
+
+.chat-bubble-received:hover {
+  transform: scale(1.02);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Heart Bubbles Animation */
+@keyframes heartBubbleFloat {
+  0% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate(8px, -12px) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-6px, -20px) scale(1.1);
+    opacity: 0.7;
+  }
+  75% {
+    transform: translate(10px, -15px) scale(0.9);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate(0, -30px) scale(0.6);
+    opacity: 0;
+  }
+}
+
+.heart-bubble {
+  animation: heartBubbleFloat 3s ease-in-out infinite;
+}
+
+/* Heart Icon Hover Shimmer/Glow Effect */
+.heart-shimmer-overlay {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(255, 255, 255, 0.3) 50%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-size: 200% 200%;
+  animation: heartShimmer 2s ease-in-out infinite;
+  filter: blur(8px);
+}
+
+@keyframes heartShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.heart-icon {
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 0 8px rgba(236, 72, 153, 0.4));
+}
+
+.group:hover .heart-icon {
+  filter: drop-shadow(0 0 16px rgba(236, 72, 153, 0.8)) drop-shadow(0 0 24px rgba(217, 70, 239, 0.6));
+  transform: scale(1.05);
+}
+
+/* ============================================
+   FEED CARD ENHANCEMENTS
+   ============================================
+   Beautiful hover effects, animations, and visual enhancements
+   ============================================ */
+
+/* Animated Gradient Border */
+.feed-card-border {
+  background: linear-gradient(135deg, 
+    rgba(236, 72, 153, 0.4) 0%,
+    rgba(217, 70, 239, 0.4) 25%,
+    rgba(168, 85, 247, 0.4) 50%,
+    rgba(139, 92, 246, 0.4) 75%,
+    rgba(236, 72, 153, 0.4) 100%
+  );
+  background-size: 200% 200%;
+  animation: gradientShift 3s ease infinite;
+  padding: 2px;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+}
+
+@keyframes gradientShift {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Card Shimmer Effect */
+.feed-card-shimmer {
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    transparent 40%,
+    rgba(255, 255, 255, 0.15) 50%,
+    transparent 60%,
+    transparent 100%
+  );
+  background-size: 200% 200%;
+  animation: cardShimmer 3s ease-in-out infinite;
+}
+
+@keyframes cardShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Sparkle Particles */
+.feed-card-sparkles {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.feed-card.group:hover .feed-card-sparkles {
+  opacity: 1;
+}
+
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  animation: sparkleFloat 4s ease-in-out infinite;
+}
+
+.sparkle-1 {
+  top: 10%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.sparkle-2 {
+  top: 30%;
+  right: 20%;
+  animation-delay: 1s;
+  width: 3px;
+  height: 3px;
+}
+
+.sparkle-3 {
+  bottom: 25%;
+  left: 25%;
+  animation-delay: 2s;
+  width: 5px;
+  height: 5px;
+}
+
+.sparkle-4 {
+  bottom: 15%;
+  right: 15%;
+  animation-delay: 1.5s;
+  width: 3px;
+  height: 3px;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% {
+    transform: translate(0, 0) scale(0.8);
+    opacity: 0.6;
+  }
+  25% {
+    transform: translate(10px, -15px) scale(1.2);
+    opacity: 1;
+  }
+  50% {
+    transform: translate(-8px, -25px) scale(1);
+    opacity: 0.8;
+  }
+  75% {
+    transform: translate(12px, -20px) scale(1.1);
+    opacity: 0.9;
+  }
+}
+
+/* Profile Avatar Enhancements */
+.avatar-glow-ring {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.6) 0%, transparent 70%);
+  filter: blur(12px);
+  transform: scale(1.5);
+  animation: avatarGlowPulse 2s ease-in-out infinite;
+}
+
+.avatar-pulse-ring {
+  border: 2px solid rgba(236, 72, 153, 0.5);
+  animation: avatarPulse 2s ease-out infinite;
+}
+
+@keyframes avatarGlowPulse {
+  0%, 100% {
+    opacity: 0.6;
+    transform: scale(1.5);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.8);
+  }
+}
+
+@keyframes avatarPulse {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+.feed-avatar {
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Action Button Shimmer */
+.feed-action-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  background-size: 200% 100%;
+  animation: actionShimmer 2s ease-in-out infinite;
+}
+
+@keyframes actionShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Media Hover Overlay */
+.media-hover-overlay {
+  transition: opacity 0.5s ease;
+}
+
+/* Play Button Animation */
+.play-button-circle {
+  animation: playButtonPulse 2s ease-in-out infinite;
+  transition: all 0.3s ease;
+}
+
+.play-button-circle:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+@keyframes playButtonPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 20px rgba(255, 255, 255, 0);
+  }
+}
+
+/* Action Items Enhancement */
+.feed-action-item {
+  padding: 4px 8px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.feed-action-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-2px);
+}
+
+.action-icon-wrapper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-icon-glow {
+  transition: all 0.3s ease;
+}
+
+/* Floating Heart Animation */
+@keyframes floatHeart {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(0) scale(0.8);
+  }
+  15% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-20px) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-100px) scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-180px) scale(0.9);
+  }
+}
+
+/* ============================================
+   TOP CONTENT SCROLLBAR - LIGHT BLACK STYLING
+   ============================================
+   Custom light black scrollbar for Top Content section
+   ============================================ */
+
+.top-content-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+
+.top-content-scroll::-webkit-scrollbar-track {
+  background: rgba(30, 41, 59, 0.4); /* lighter dark track */
+  border-radius: 10px;
+}
+
+.top-content-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.7); /* light gray - more visible */
+  border-radius: 9999px; /* fully rounded pill shape */
+  transition: background 0.3s ease;
+}
+
+.top-content-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(203, 213, 225, 0.9); /* even lighter on hover */
+}
+
+/* Firefox scrollbar styling */
+.top-content-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.7) rgba(30, 41, 59, 0.4);
+}
+
+/* ============================================
+   CAROUSEL ANIMATION FOR FEED PAGE
+   ============================================ */
+
+/* Hide scrollbar for carousel */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Updating carousel animation for seamless infinite loop */
+@keyframes smooth-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-33.333%);
+  }
+}
+
+/* Updated carousel container to allow overflow visibility for edge cards */
+.carousel-container {
+  position: relative;
+  overflow-x: clip; /* Clips horizontal overflow but allows partial card visibility */
+}
+
+.carousel-track {
+  animation: smooth-scroll 60s linear infinite;
+  will-change: transform;
+}
+
+/* Seamless pause on hover without glitches */
+.carousel-track:hover {
+  animation-play-state: paused;
+}
+
+/* ============================================
+   FEATURED CREATORS HORIZONTAL SCROLL WITH OVERFLOW
+   ============================================ */
+
+/* Smooth horizontal scrolling with visible overflow */
+.featured-creators-scroll {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  /* Remove snap for auto-scroll to work smoothly */
+  scroll-snap-type: none;
+  /* Ensure overflow is visible */
+  overflow-x: auto;
+  overflow-y: visible;
+}
+
+/* Individual card snap alignment */
+.scroll-snap-align-start {
+  scroll-snap-align: start;
+}
+
+/* Prevent text selection during auto-scroll */
+.featured-creators-scroll {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Show scrollbar on hover for better UX */
+.featured-creators-scroll:hover {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.5) transparent;
+}
+
+.featured-creators-scroll:hover::-webkit-scrollbar {
+  height: 6px;
+}
+
+.featured-creators-scroll:hover::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.featured-creators-scroll:hover::-webkit-scrollbar-thumb {
+  background-color: rgba(168, 85, 247, 0.5);
+  border-radius: 3px;
+}
+
+/* ============================================
+   FEATURED CONTENT CAROUSEL - MOBILE SLIDE EFFECT
+   ============================================
+   Horizontal scrollable carousel for Featured Content on mobile
+   ============================================ */
+
+/* Featured Content Carousel - Mobile horizontal scroll */
+.featured-content-carousel {
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+  /* Prevent text selection during scroll */
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+/* Hide scrollbar for Chrome, Safari, Opera */
+.featured-content-carousel::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* Smooth scroll snap for cards */
+.featured-content-carousel > div > div {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+/* ============================================
+   PAGE WRAPPER - FULL VIEWPORT BACKGROUND
+   ============================================
+   Consistent full-page background for all pages
+   ============================================ */
+
+/* Full page wrapper with proper background coverage */
+.page-wrapper {
+  @apply min-h-screen w-full;
+  @apply text-white;
+  @apply relative;
+  @apply overflow-x-hidden;
+  background: linear-gradient(135deg, 
+    hsl(222, 47%, 11%) 0%, 
+    hsl(271, 45%, 15%) 25%, 
+    hsl(256, 45%, 12%) 50%, 
+    hsl(271, 45%, 15%) 75%, 
+    hsl(222, 47%, 11%) 100%
+  );
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+/* Alternative page background - dark variant */
+.page-wrapper-dark {
+  @apply min-h-screen w-full;
+  @apply text-white;
+  @apply relative;
+  @apply overflow-x-hidden;
+  background: linear-gradient(to bottom right, 
+    hsl(222, 47%, 8%), 
+    hsl(271, 60%, 10%), 
+    hsl(222, 47%, 8%)
+  );
+  background-attachment: fixed;
+}
+
+/* Ensure no white gaps on edges */
+.page-wrapper::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: inherit;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Add subtle animated grain texture for depth */
+.page-wrapper::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.015;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Mobile performance: avoid fixed background-attachment + fixed pseudo layers (causes flicker/repaint on many mobile browsers) */
+@media (max-width: 768px) {
+  .page-wrapper,
+  .page-wrapper-dark {
+    background-attachment: scroll;
+  }
+
+  .page-wrapper::before,
+  .page-wrapper::after {
+    position: absolute;
+  }
+}
+
+/* ============================================
+   GLASS MORPHISM & MODERN UI UTILITIES
+   ============================================
+   Reference styles from adult-content-homepage
+   ============================================ */
+
+/* Glass morphism utility classes */
+.glass {
+  @apply bg-white/5 backdrop-blur-xl border border-white/10;
+}
+
+.glass-strong {
+  @apply bg-white/10 backdrop-blur-2xl border border-white/20;
+}
+
+/* Hover lift effect */
+.hover-lift {
+  @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl;
+}
+
+/* Animated glow effect */
+.animate-glow {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 20px rgba(96, 165, 250, 0.4);
+  }
+  to {
+    box-shadow: 0 0 30px rgba(147, 51, 234, 0.6);
+  }
+}
+
+/* Pulse glow animation for icons and badges */
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 20px rgba(96, 165, 250, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(147, 51, 234, 0.8);
+  }
+}
+
+/* Gradient animation for backgrounds */
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient 3s ease infinite;
+}
+
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Heart animation effects */
+.heart-animation {
+  animation: heart-pop 0.3s ease-out;
+}
+
+@keyframes heart-pop {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.3);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.like-active {
+  animation: like-pulse 0.4s ease-out;
+}
+
+@keyframes like-pulse {
+  0% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.2);
+  }
+  50% {
+    transform: scale(0.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Heartbeat animation - realistic heart pulse effect */
+@keyframes heartbeat {
+  0% {
+    transform: scale(1);
+  }
+  14% {
+    transform: scale(1.2);
+  }
+  28% {
+    transform: scale(1);
+  }
+  42% {
+    transform: scale(1.15);
+  }
+  70% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.animate-heartbeat {
+  animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+/* ============================================
+   PREMIUM VIEW ALL BUTTON - Star Shine Border
+   ============================================
+   Elegant rotating star-shine border animation
+   ============================================ */
+
+/* Main button container */
+.view-all-premium-btn {
+  position: relative;
+  isolation: isolate;
+}
+
+/* Rotating conic gradient border - creates shiny silver star effect */
+.view-all-border-glow {
+  background: conic-gradient(
+    from var(--border-angle, 0deg),
+    transparent 0%,
+    transparent 20%,
+    rgba(192, 192, 192, 0.2) 25%,
+    rgba(220, 220, 220, 0.6) 30%,
+    rgba(255, 255, 255, 1) 35%,
+    rgba(220, 220, 220, 0.6) 40%,
+    rgba(192, 192, 192, 0.2) 45%,
+    transparent 50%,
+    transparent 70%,
+    rgba(192, 192, 192, 0.2) 75%,
+    rgba(220, 220, 220, 0.6) 80%,
+    rgba(255, 255, 255, 1) 85%,
+    rgba(220, 220, 220, 0.6) 90%,
+    rgba(192, 192, 192, 0.2) 95%,
+    transparent 100%
+  );
+  animation: viewAllBorderRotate 4s linear infinite;
+  filter: blur(0.3px);
+}
+
+/* Border rotation animation - rotates only the gradient angle, not the element */
+@keyframes viewAllBorderRotate {
+  0% {
+    --border-angle: 0deg;
+  }
+  100% {
+    --border-angle: 360deg;
+  }
+}
+
+/* Sparkle particles inside button */
+.view-all-sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  opacity: 0;
+  animation: viewAllSparkle 3s ease-in-out infinite;
+  box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.9),
+              0 0 12px 4px rgba(192, 192, 192, 0.6);
+}
+
+.view-all-sparkle.sparkle-1 {
+  top: 20%;
+  left: 15%;
+  animation-delay: 0s;
+}
+
+.view-all-sparkle.sparkle-2 {
+  top: 60%;
+  right: 20%;
+  animation-delay: 1s;
+}
+
+.view-all-sparkle.sparkle-3 {
+  bottom: 25%;
+  left: 40%;
+  animation-delay: 2s;
+}
+
+@keyframes viewAllSparkle {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: scale(1) rotate(90deg);
+  }
+  40% {
+    opacity: 0.8;
+    transform: scale(1.2) rotate(180deg);
+  }
+  60% {
+    opacity: 0.4;
+    transform: scale(0.8) rotate(270deg);
+  }
+  80% {
+    opacity: 0;
+    transform: scale(0) rotate(360deg);
+  }
+}
+
+/* Premium button hover enhancements */
+.view-all-premium-btn:hover .view-all-border-glow {
+  animation-duration: 2s;
+  filter: blur(0.3px) brightness(1.3);
+}
+
+.view-all-premium-btn:hover .view-all-sparkle {
+  animation-duration: 1.5s;
+}
+
+/* Active/pressed state */
+.view-all-premium-btn:active {
+  transform: scale(0.98);
+}
+
+/* Add smooth property registration for border angle rotation */
+@property --border-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Fallback for browsers without @property support */
+@supports not (background: conic-gradient(from 0deg, red, blue)) {
+  .view-all-border-glow {
+    background: linear-gradient(
+      90deg,
+      rgba(236, 72, 153, 0.6) 0%,
+      rgba(168, 85, 247, 0.8) 25%,
+      rgba(6, 182, 212, 0.6) 50%,
+      rgba(168, 85, 247, 0.8) 75%,
+      rgba(236, 72, 153, 0.6) 100%
+    );
+    background-size: 200% 100%;
+    animation: viewAllBorderLinear 3s linear infinite;
+  }
+  
+  @keyframes viewAllBorderLinear {
+    0% {
+      background-position: 0% 50%;
+    }
+    100% {
+      background-position: 200% 50%;
+    }
+  }
+}
+
+/* ============================================
+   CREATOR CARD ENHANCEMENTS
+   ============================================
+   Beautiful hover effects and animations
+   ============================================ */
+
+/* Creator card hover glow */
+.creator-card-glow {
+  position: relative;
+  overflow: hidden;
+}
+
+.creator-card-glow::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  background: linear-gradient(
+    135deg,
+    rgba(168, 85, 247, 0.3) 0%,
+    rgba(236, 72, 153, 0.3) 50%,
+    rgba(168, 85, 247, 0.3) 100%
+  );
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: -1;
+}
+
+.creator-card-glow:hover::before {
+  opacity: 1;
+}
+
+/* Verified badge glow */
+.verified-badge-glow {
+  animation: verified-pulse 2s ease-in-out infinite;
+}
+
+@keyframes verified-pulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
+  }
+}
+
+/* Price text gradient animation */
+.price-gradient {
+  background: linear-gradient(90deg, #fbbf24, #f472b6, #a78bfa, #fbbf24);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: price-shimmer 3s linear infinite;
+}
+
+@keyframes price-shimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 300% 50%;
+  }
+}
+
+/* Button gradient hover effect */
+.btn-gradient-hover {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-gradient-hover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.btn-gradient-hover:hover::after {
+  transform: translateX(100%);
+}
+
+/* ============================================
+   FEATURED CONTENT SECTION DIVIDER - MOBILE
+   ============================================
+   Elegant, slim divider with subtle animation
+   ============================================ */
+
+@keyframes subtle-pulse {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
+}
+
+/* ============================================
+   FEATURED CONTENT CARD STYLES
+   ============================================
+   Modern card designs with glass effects
+   ============================================ */
+
+.featured-card {
+  @apply rounded-3xl overflow-hidden;
+  @apply bg-white/10 backdrop-blur-2xl;
+  @apply border border-white/20;
+  @apply transition-all duration-500;
+  @apply hover:bg-white/15 hover:-translate-y-1;
+  @apply hover:shadow-2xl hover:shadow-purple-500/20;
+}
+
+.featured-card-image {
+  @apply relative aspect-video overflow-hidden;
+}
+
+.featured-card-gradient {
+  @apply absolute inset-0;
+  @apply bg-gradient-to-t from-black/80 via-black/30 to-transparent;
+}
+
+.featured-play-button {
+  @apply w-20 h-20 rounded-full;
+  @apply bg-white/20 backdrop-blur-md;
+  @apply flex items-center justify-center;
+  @apply border-2 border-white/50;
+  @apply shadow-2xl;
+  @apply transition-all duration-300;
+  @apply hover:bg-white/30 hover:border-white/70;
+  @apply animate-pulse;
+}
+
+/* ============================================
+   LIVE BADGE & STATUS INDICATORS
+   ============================================ */
+
+.live-badge {
+  @apply bg-red-500 text-white text-xs font-bold;
+  @apply px-3 py-1.5 rounded-full;
+  @apply flex items-center gap-1.5;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+  animation: live-pulse 2s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  0%, 100% {
+    box-shadow: 0 0 20px rgba(239, 68, 68, 0.6);
+  }
+  50% {
+    box-shadow: 0 0 30px rgba(239, 68, 68, 0.9);
+  }
+}
+
+.live-dot {
+  @apply w-2 h-2 bg-white rounded-full;
+  animation: live-dot-pulse 1s ease-in-out infinite;
+}
+
+@keyframes live-dot-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(0.9);
+  }
+}
+
+/* ============================================
+   AVATAR ENHANCEMENTS
+   ============================================ */
+
+.avatar-glow {
+  position: relative;
+}
+
+.avatar-glow::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  background: linear-gradient(135deg, #ec4899, #8b5cf6, #3b82f6);
+  border-radius: 50%;
+  filter: blur(8px);
+  opacity: 0.6;
+  animation: avatar-rotate 3s linear infinite;
+}
+
+@keyframes avatar-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ============================================
+   STATS & BADGES
+   ============================================ */
+
+.stat-badge {
+  @apply flex items-center gap-2;
+  @apply text-white/60;
+  @apply transition-colors duration-300;
+}
+
+.stat-badge:hover {
+  @apply text-white;
+}
+
+.stat-badge-pink:hover {
+  @apply text-pink-400;
+}
+
+.stat-badge-blue:hover {
+  @apply text-blue-400;
+}
+
+.stat-badge-purple:hover {
+  @apply text-purple-400;
+}
+
+/* Price badge with glow */
+.price-badge {
+  @apply rounded-full px-4 py-1.5 text-sm font-black;
+  @apply border-0 shadow-lg;
+}
+
+.price-badge-gold {
+  @apply bg-gradient-to-r from-yellow-400 to-yellow-500 text-black;
+  box-shadow: 0 4px 20px rgba(251, 191, 36, 0.5);
+}
+
+.price-badge-premium {
+  @apply bg-gradient-to-r from-purple-400 to-pink-500 text-white;
+  box-shadow: 0 4px 20px rgba(168, 85, 247, 0.5);
+}
+
+/* ============================================
+   ACTION BUTTONS
+   ============================================ */
+
+.action-btn-like {
+  @apply flex-1 flex items-center justify-center gap-2;
+  @apply rounded-full;
+  @apply border border-white/20;
+  @apply bg-white/5 backdrop-blur-sm;
+  @apply font-semibold py-2.5;
+  @apply text-white;
+  @apply transition-all duration-300;
+  @apply hover:bg-white/10 hover:border-white/30;
+  @apply hover:scale-105;
+}
+
+.action-btn-buy {
+  @apply flex-1 flex items-center justify-center gap-2;
+  @apply bg-gradient-to-r from-green-500 to-emerald-600;
+  @apply hover:from-green-600 hover:to-emerald-700;
+  @apply text-white font-bold;
+  @apply rounded-full;
+  @apply shadow-lg shadow-green-500/30;
+  @apply py-2.5;
+  @apply transition-all duration-300;
+  @apply hover:scale-105;
+}
+
+.action-btn-subscribe {
+  @apply flex-1;
+  @apply text-white font-bold text-sm;
+  @apply rounded-full;
+  @apply transition-all duration-300;
+  @apply shadow-lg;
+  @apply hover:opacity-90 hover:scale-105;
+}
+
+.action-btn-follow {
+  @apply rounded-full;
+  @apply transition-all duration-300;
+  @apply shadow-lg;
+  @apply disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.action-btn-follow-default {
+  @apply bg-white/10 hover:bg-white/20;
+  @apply text-white;
+  @apply border border-white/20;
+}
+
+.action-btn-follow-active {
+  @apply bg-green-500/20;
+  @apply border-green-500/50;
+  @apply text-green-400;
+  @apply hover:bg-green-500/30 hover:border-green-400;
+  @apply shadow-green-500/20;
+}
+
+/* ============================================
+   RESPONSIVE PAGE UTILITIES
+   ============================================
+   Responsive behavior for mobile and tablet
+   ============================================ */
+
+/* Mobile-first container padding */
+@media (max-width: 640px) {
+  .page-wrapper main {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .page-wrapper header {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* Tablet adjustments */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .page-wrapper main {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+}
+
+/* Smooth scrolling for page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Ensure proper viewport coverage */
+body {
+  min-height: 100vh;
+  min-height: -webkit-fill-available;
+}
+
+html {
+  height: -webkit-fill-available;
+}
+
+/* Prevent horizontal overflow on mobile */
+@media (max-width: 640px) {
+  .page-wrapper {
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+}
+
+/* ============================================
+   SECTION TRANSITIONS
+   ============================================
+   Smooth transitions between sections
+   ============================================ */
+
+.section-fade-in {
+  animation: sectionFadeIn 0.6s ease-out forwards;
+}
+
+@keyframes sectionFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   CONTENT LOADING STATES
+   ============================================
+   Loading state animations
+   ============================================ */
+
+.loading-pulse {
+  animation: contentPulse 2s ease-in-out infinite;
+}
+
+@keyframes contentPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.loading-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05) 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    rgba(255, 255, 255, 0.05) 100%
+  );
+  background-size: 200% 100%;
+  animation: loadingShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes loadingShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ============================================
+   INTERACTIVE ELEMENT ENHANCEMENTS
+   ============================================
+   Hover states, focus states, and micro-interactions
+   ============================================ */
+
+/* Enhanced button hover lift effect */
+.btn-lift {
+  @apply transition-all duration-300;
+}
+
+.btn-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+}
+
+.btn-lift:active {
+  transform: translateY(0);
+}
+
+/* Card hover lift effect - more dramatic */
+.card-lift {
+  @apply transition-all duration-500 ease-out;
+}
+
+.card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 60px rgba(168, 85, 247, 0.25);
+}
+
+/* Interactive element focus states - Accessibility */
+.interactive-focus {
+  @apply outline-none;
+  @apply focus-visible:ring-2 focus-visible:ring-purple-500 focus-visible:ring-offset-2;
+  @apply focus-visible:ring-offset-slate-900;
+}
+
+/* Smooth scale hover effect */
+.hover-scale {
+  @apply transition-transform duration-300;
+}
+
+.hover-scale:hover {
+  @apply scale-105;
+}
+
+.hover-scale-sm:hover {
+  @apply scale-102;
+}
+
+/* Glow effect on hover */
+.hover-glow {
+  @apply transition-shadow duration-300;
+}
+
+.hover-glow:hover {
+  box-shadow: 0 0 30px rgba(168, 85, 247, 0.4);
+}
+
+/* ============================================
+   STAGGERED ANIMATION UTILITIES
+   ============================================
+   For list items and grid children
+   ============================================ */
+
+.stagger-children > * {
+  opacity: 0;
+  animation: staggerFadeIn 0.5s ease-out forwards;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 100ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 400ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 500ms; }
+
+@keyframes staggerFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============================================
+   DOUBLE TAP HEART ANIMATION
+   ============================================
+   Instagram/TikTok style heart animation
+   ============================================ */
+
+@keyframes heartPop {
+  0% {
+    transform: scale(0) rotate(-10deg);
+    opacity: 0;
+  }
+  15% {
+    transform: scale(1.3) rotate(5deg);
+    opacity: 1;
+  }
+  30% {
+    transform: scale(0.95) rotate(-3deg);
+    opacity: 1;
+  }
+  45%, 80% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1.2) rotate(0deg);
+    opacity: 0;
+  }
+}
+
+.heart-pop {
+  animation: heartPop 1s ease-out forwards;
+}
+
+/* ============================================
+   SKELETON LOADING ENHANCEMENTS
+   ============================================
+   Beautiful shimmer effects for loading states
+   ============================================ */
+
+.skeleton-pulse {
+  @apply animate-pulse;
+  @apply bg-white/10;
+  @apply rounded;
+}
+
+.skeleton-wave {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.skeleton-wave::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.1) 50%,
+    transparent 100%
+  );
+  animation: skeletonWave 1.5s ease-in-out infinite;
+}
+
+@keyframes skeletonWave {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* ============================================
+   ACCESSIBILITY IMPROVEMENTS
+   ============================================
+   Screen reader utilities and focus management
+   ============================================ */
+
+/* Visually hidden but accessible to screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* Skip to main content link */
+.skip-link {
+  @apply fixed top-0 left-0 z-[100];
+  @apply bg-purple-600 text-white px-4 py-2 rounded-br-lg;
+  @apply transform -translate-y-full focus:translate-y-0;
+  @apply transition-transform duration-200;
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .animate-pulse,
+  .animate-pulse-glow,
+  .animate-gradient,
+  .animate-glow {
+    animation: none !important;
+  }
+}
+
+/* High contrast mode adjustments */
+@media (prefers-contrast: high) {
+  .glass,
+  .glass-strong {
+    background: rgba(0, 0, 0, 0.9) !important;
+    border: 2px solid white !important;
+  }
+  
+  .text-white\/60,
+  .text-white\/70,
+  .text-white\/80 {
+    color: white !important;
+  }
+}
+
+/* ============================================
+   GRADIENT TEXT UTILITIES
+   ============================================
+   Beautiful gradient text effects
+   ============================================ */
+
+.gradient-text-purple-pink {
+  @apply bg-gradient-to-r from-purple-400 via-pink-500 to-purple-400;
+  @apply bg-clip-text text-transparent;
+  background-size: 200% auto;
+}
+
+.gradient-text-animate {
+  animation: gradientTextShift 3s ease-in-out infinite;
+}
+
+@keyframes gradientTextShift {
+  0%, 100% {
+    background-position: 0% center;
+  }
+  50% {
+    background-position: 100% center;
+  }
+}
+
+/* ============================================
+   DIALOG/MODAL BACKDROP BLUR
+   ============================================
+   Enhanced backdrop for dialogs
+   ============================================ */
+
+.dialog-backdrop {
+  @apply fixed inset-0;
+  @apply bg-black/60 backdrop-blur-md;
+  animation: backdropFadeIn 0.3s ease-out;
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+    backdrop-filter: blur(0px);
+  }
+  to {
+    opacity: 1;
+    backdrop-filter: blur(12px);
+  }
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR - THIN VARIANT
+   ============================================
+   Sleek thin scrollbar for modals and sidebars
+   ============================================ */
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.3);
+  border-radius: 100px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.5);
+}
+
+/* Firefox thin scrollbar */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.3) transparent;
+}
+
+/* Hide Google Translate banner */
+.goog-te-banner-frame {
+  display: none !important;
+}
+
+/* Ensure page content is visible */
+body {
+  top: 0 !important;
+}
+
+/* Hide Google Translate gadget */
+.goog-te-gadget,
+.goog-te-gadget-simple {
+  display: none !important;
+}
+
+/* Hide Google Translate menu frame */
+.goog-te-menu-frame {
+  display: none !important;
+}
+
+/* Hide skip translate overlay */
+.skiptranslate {
+  display: none !important;
+}
+
+/* Hide Google Translate select (we use custom UI) */
+.goog-te-combo {
+  position: absolute !important;
+  left: -9999px !important;
+  opacity: 0 !important;
+  pointer-events: auto !important;
+  width: 1px !important;
+  height: 1px !important;
+}
+
+/* ============================================
+   MOBILE BOTTOM NAVIGATION - SAFE AREA SUPPORT
+   ============================================
+   Support for iOS safe area insets
+   ============================================ */
+
+.h-safe-area-inset-bottom {
+  height: env(safe-area-inset-bottom, 0px);
+}
+
+/* ============================================
+   MOBILE FLOATING ACTIONS - SUBSCRIPTIONS PAGE
+   ============================================
+   Floating action buttons for mobile quick access
+   ============================================ */
+
+/* Ensure content doesn't get hidden behind FABs and bottom nav on mobile */
+@media (max-width: 1023px) {
+  .subscriptions-grid-container {
+    padding-bottom: 8rem !important; /* Space for FABs + bottom nav */
+  }
+}
+
+/* Ensure content doesn't get hidden behind bottom nav on mobile (general pages) */
+@media (max-width: 767px) {
+  .page-wrapper main {
+    padding-bottom: 5rem !important; /* Space for bottom nav */
+  }
+  
+  /* Mobile bottom nav height - reduced but with proper text space */
+  nav[class*="fixed bottom-0"] {
+    height: auto;
+    min-height: auto;
+    z-index: 50 !important;
+  }
+  
+  /* Floating footer container - modern pill shape */
+  @media (max-width: 767px) {
+    nav[class*="fixed bottom-0"] > div[class*="rounded-2xl"] {
+      animation: slideUpFade 0.3s ease-out;
+    }
+    
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+  
+  /* Ensure footer text is visible */
+  nav[class*="fixed bottom-0"] span {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  
+  /* Ensure floating action buttons are above footer on subscriptions page */
+  .fab-group,
+  [class*="fixed bottom-20"] {
+    z-index: 60 !important;
+  }
+  
+  /* Mobile bottom sheet scrollbar styling */
+  .mobile-bottom-sheet-scroll {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(168, 85, 247, 0.3) transparent;
+  }
+  
+  .mobile-bottom-sheet-scroll::-webkit-scrollbar {
+    width: 6px;
+  }
+  
+  .mobile-bottom-sheet-scroll::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  .mobile-bottom-sheet-scroll::-webkit-scrollbar-thumb {
+    background: rgba(168, 85, 247, 0.3);
+    border-radius: 3px;
+  }
+  
+  .mobile-bottom-sheet-scroll::-webkit-scrollbar-thumb:hover {
+    background: rgba(168, 85, 247, 0.5);
+  }
+  
+  /* Smooth page transitions for mobile */
+  main {
+    animation: fadeInUp 0.3s ease-out;
+  }
+  
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Bottom sheet scrollbar styling */
+.mobile-bottom-sheet-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(168, 85, 247, 0.3) transparent;
+}
+
+.mobile-bottom-sheet-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mobile-bottom-sheet-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.mobile-bottom-sheet-scroll::-webkit-scrollbar-thumb {
+  background: rgba(168, 85, 247, 0.4);
+  border-radius: 3px;
+}
+
+.mobile-bottom-sheet-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(168, 85, 247, 0.6);
+}
+
+/* Hide Google Translate element container */
+#google_translate_element {
+  position: absolute !important;
+  left: -9999px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+}
+
+/* Hide Google Translate loading icon/spinner */
+.goog-te-spinner,
+.goog-te-spinner-pos,
+.goog-te-spinner-animation,
+.goog-te-banner-frame .goog-te-spinner,
+iframe[title*="translate"],
+iframe[src*="translate.googleapis.com"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  position: absolute !important;
+  left: -9999px !important;
+  pointer-events: none !important;
+}
+
+/* Hide Google Translate banner and all UI elements */
+.goog-te-banner-frame,
+.goog-te-banner-frame-skiptranslate,
+.goog-te-banner,
+.goog-te-menu-frame,
+.goog-te-menu-value,
+.goog-te-menu2,
+.goog-te-menu-frame-skiptranslate {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  position: absolute !important;
+  left: -9999px !important;
+  pointer-events: none !important;
+  z-index: -9999 !important;
+}
+
+/* Prevent Google Translate from showing loading indicators */
+body {
+  top: 0 !important;
+}
+
+body.goog-te-banner-frame {
+  top: 0 !important;
+}
